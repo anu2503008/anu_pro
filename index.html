@@ -1,0 +1,472 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Anusha | ECE Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Header / Hero */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            border-radius: 2rem;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+        }
+
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .hero-text h1 {
+            font-size: 2.7rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-text .tagline {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .contact-info a, .contact-info span {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .contact-info a:hover {
+            color: white;
+        }
+
+        .hero-badge {
+            background: rgba(255,255,255,0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 2rem;
+            text-align: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-badge .score {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #facc15;
+        }
+
+        /* Grid layout */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.6rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-left: 5px solid #3b82f6;
+            padding-left: 0.8rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .skill-badge {
+            background: #eef2ff;
+            color: #1e40af;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-block;
+            margin: 0.3rem 0.3rem;
+        }
+
+        .education-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 0.8rem;
+        }
+
+        .education-item h3 {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .education-item .institute {
+            color: #475569;
+            font-size: 0.85rem;
+        }
+
+        .score-highlight {
+            font-weight: 700;
+            color: #0f172a;
+            background: #f1f5f9;
+            padding: 0.2rem 0.6rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+        }
+
+        .project-card {
+            margin-bottom: 1.5rem;
+        }
+
+        .project-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin: 0.6rem 0;
+        }
+
+        .tech {
+            background: #e2e8f0;
+            padding: 0.2rem 0.7rem;
+            border-radius: 1rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .cert-list {
+            list-style: none;
+        }
+
+        .cert-list li {
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .cert-list i {
+            color: #3b82f6;
+            width: 1.2rem;
+        }
+
+        .hobbies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.8rem;
+        }
+
+        .hobby-item {
+            background: #f1f5f9;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            color: #475569;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 800px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .animate-fade {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .summary-text {
+            margin-top: 0.5rem;
+            color: #334155;
+        }
+        .btn-more {
+            background: none;
+            border: 1px solid #3b82f6;
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-more:hover {
+            background: #3b82f6;
+            color: white;
+        }
+        #dynamicContent {
+            margin-top: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Hero Section -->
+    <div class="hero animate-fade">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Anusha</h1>
+                <div class="tagline">Electronics & Communication Engineering · B.Tech 1st Year</div>
+                <div class="contact-info">
+                    <span><i class="fas fa-envelope"></i> amu2503008@gmail.com</span>
+                    <span><i class="fas fa-phone-alt"></i> 9121816629</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Tadipatri, Andhra Pradesh</span>
+                    <a href="#"><i class="fab fa-github"></i> github.com/your-username</a>
+                    <a href="#"><i class="fab fa-linkedin"></i> linkedin.com/in/your-profile</a>
+                </div>
+            </div>
+            <div class="hero-badge">
+                <div class="score">93.8%</div>
+                <div style="font-size:0.85rem">Intermediate</div>
+                <div style="font-size:0.7rem; margin-top:5px">GPA 9.5 (10th)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Two column main content -->
+    <div class="grid-2col">
+        <!-- Left column -->
+        <div>
+            <!-- Summary Card -->
+            <div class="card">
+                <h2><i class="fas fa-user-astronaut"></i> Professional Summary</h2>
+                <p class="summary-text">Motivated and enthusiastic B.Tech (ECE) first-year student with strong communication and leadership skills. Passionate about technology, innovation, and problem-solving. Interested in building practical projects and continuously improving technical knowledge. A quick learner who adapts easily and works effectively in team environments.</p>
+            </div>
+
+            <!-- Skills with dynamic load (JS) -->
+            <div class="card">
+                <h2><i class="fas fa-code"></i> Skills & Competencies</h2>
+                <div id="skills-container">
+                    <div class="skill-badge">Communication Skills</div>
+                    <div class="skill-badge">Leadership Abilities</div>
+                    <div class="skill-badge">Teamwork & Collaboration</div>
+                    <div class="skill-badge">Basic Problem Solving</div>
+                    <div class="skill-badge">Creativity</div>
+                    <div class="skill-badge">Circuit Basics</div>
+                    <div class="skill-badge">Arduino Fundamentals</div>
+                </div>
+                <button id="refreshSkillsBtn" class="btn-more" style="margin-top:12px;"><i class="fas fa-sync-alt"></i> Fetch latest skills</button>
+                <div id="dynamicSkillsMsg" style="font-size:0.75rem; margin-top:8px;"></div>
+            </div>
+
+            <!-- Education -->
+            <div class="card">
+                <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                <div class="education-item">
+                    <h3>Bachelor of Technology (ECE)</h3>
+                    <div class="institute">GITAM Women's College · Present (1st Year)</div>
+                </div>
+                <div class="education-item">
+                    <h3>Intermediate (12th Grade)</h3>
+                    <div class="institute">J.C.N.R.M College, Tadipatri</div>
+                    <span class="score-highlight">Score: 93.8%</span>
+                </div>
+                <div class="education-item">
+                    <h3>Secondary School (10th Grade)</h3>
+                    <div class="institute">Prakasam High School, Tadipatri</div>
+                    <span class="score-highlight">GPA: 9.5</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right column -->
+        <div>
+            <!-- Projects (dynamic from API) -->
+            <div class="card">
+                <h2><i class="fas fa-microchip"></i> Projects</h2>
+                <div id="projects-list">
+                    <!-- Inline fallback -->
+                    <div class="project-card">
+                        <div class="project-title"><i class="fas fa-cane"></i> Smart Blind Stick</div>
+                        <p>Designed an assistive device to help visually impaired individuals detect obstacles. Focused on improving safety using simple sensors and electronics.</p>
+                        <div class="tech-stack"><span class="tech">Ultrasonic Sensor</span><span class="tech">Arduino</span><span class="tech">Buzzer</span></div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-title"><i class="fas fa-car"></i> Motor Car Model</div>
+                        <p>Developed a motor-driven car model to understand basic mechanical and electronic concepts. Learned practical implementation of circuits and movement mechanisms.</p>
+                        <div class="tech-stack"><span class="tech">DC Motors</span><span class="tech">Wheels</span><span class="tech">Battery</span></div>
+                    </div>
+                </div>
+                <button id="refreshProjectsBtn" class="btn-more"><i class="fas fa-database"></i> Reload Projects (API)</button>
+            </div>
+
+            <!-- Achievements & Certifications (dynamic) -->
+            <div class="card">
+                <h2><i class="fas fa-trophy"></i> Achievements & Certifications</h2>
+                <ul id="cert-list" class="cert-list">
+                    <li><i class="fas fa-medal"></i> 5 First Prizes in various competitions</li>
+                    <li><i class="fas fa-certificate"></i> 7 certificates (including participation certificates)</li>
+                    <li><i class="fas fa-users"></i> Actively participated in academic and extracurricular activities</li>
+                </ul>
+                <button id="refreshCertsBtn" class="btn-more"><i class="fas fa-sync-alt"></i> Update Certifications</button>
+            </div>
+
+            <!-- Hobbies & Interests -->
+            <div class="card">
+                <h2><i class="fas fa-heart"></i> Hobbies & Interests</h2>
+                <div class="hobbies">
+                    <div class="hobby-item"><i class="fas fa-seedling"></i> Gardening</div>
+                    <div class="hobby-item"><i class="fas fa-palette"></i> Home Decoration</div>
+                    <div class="hobby-item"><i class="fas fa-book-open"></i> Reading Novels</div>
+                </div>
+                <div class="summary-text" style="margin-top: 1rem;">
+                    <i class="fas fa-quote-left"></i> Enthusiastic Electronics and Communication Engineering student with a strong interest in technology and innovation. Experienced in building beginner-level projects such as a smart blind stick and motor car model.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Online Profile Summary extra section -->
+    <div class="card" style="margin-top: 0.5rem;">
+        <h2><i class="fas fa-address-card"></i> Online Profile Summary</h2>
+        <p>Enthusiastic Electronics and Communication Engineering student with a strong interest in technology and innovation. Experienced in building beginner-level projects such as a smart blind stick and motor car model. Possesses good communication and leadership skills, with a passion for learning new technologies and contributing to meaningful projects.</p>
+    </div>
+
+    <footer>
+        <i class="fas fa-code-branch"></i> Built with Flask • Responsive Portfolio • <span id="year"></span>
+    </footer>
+</div>
+
+<script>
+    // Helper fetch functions
+    async function fetchSkills() {
+        try {
+            const response = await fetch('/api/skills');
+            const data = await response.json();
+            const skillsContainer = document.getElementById('skills-container');
+            if (skillsContainer && data) {
+                const allSkills = [...data.technical, ...data.soft];
+                skillsContainer.innerHTML = allSkills.map(skill => `<div class="skill-badge">${skill}</div>`).join('');
+                document.getElementById('dynamicSkillsMsg').innerHTML = '<i class="fas fa-check-circle" style="color:#10b981"></i> Skills updated from server!';
+                setTimeout(() => {
+                    if(document.getElementById('dynamicSkillsMsg')) document.getElementById('dynamicSkillsMsg').innerHTML = '';
+                }, 2000);
+            }
+        } catch(e) { console.error(e); document.getElementById('dynamicSkillsMsg').innerHTML = '⚠️ Error loading skills'; }
+    }
+
+    async function fetchProjects() {
+        try {
+            const res = await fetch('/api/projects');
+            const projects = await res.json();
+            const projectsDiv = document.getElementById('projects-list');
+            if(projectsDiv) {
+                projectsDiv.innerHTML = projects.map(proj => `
+                    <div class="project-card">
+                        <div class="project-title"><i class="fas fa-microchip"></i> ${proj.title}</div>
+                        <p>${proj.description}</p>
+                        <div class="tech-stack">${proj.technologies.map(tech => `<span class="tech">${tech}</span>`).join('')}</div>
+                    </div>
+                `).join('');
+            }
+        } catch(e) { console.error(e); }
+    }
+
+    async function fetchCertifications() {
+        try {
+            const res = await fetch('/api/certifications');
+            const certs = await res.json();
+            const certList = document.getElementById('cert-list');
+            if(certList) {
+                certList.innerHTML = certs.map(cert => `<li><i class="fas fa-award"></i> ${cert}</li>`).join('');
+            }
+        } catch(e) { console.error(e); }
+    }
+
+    // attach event listeners with load protection
+    document.getElementById('refreshSkillsBtn')?.addEventListener('click', fetchSkills);
+    document.getElementById('refreshProjectsBtn')?.addEventListener('click', fetchProjects);
+    document.getElementById('refreshCertsBtn')?.addEventListener('click', fetchCertifications);
+
+    // Optional: initial load of dynamic data? but we keep static first, then allow refresh.
+    // Preload data and also keep existing content. But we provide fresh calls.
+    // Automatically fetch from API on load to show latest info (optional)
+    window.addEventListener('DOMContentLoaded', () => {
+        fetchSkills();       // replace default skills with json data (fresh)
+        fetchProjects();     // update projects from flask endpoint
+        fetchCertifications(); // update certs
+        document.getElementById('year').innerText = new Date().getFullYear();
+    });
+</script>
+</body>
+</html>
